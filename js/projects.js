@@ -33,7 +33,7 @@
     reel.innerHTML = reelProjects
       .map(
         (p) =>
-          `<article class="project-ticket project-ticket--${p.shape}" role="listitem" data-project="${p.id}" style="--ticket-tilt:${p.tilt}deg"><div class="ticket__paper"><div class="ticket__serial">field notes /<span>${p.number}</span></div><div class="ticket__meta"><span>${escape(p.category)}</span><span>${p.year || "Selected work"}</span></div><a class="ticket__photo" href="${href(p)}" aria-label="Learn more about ${escape(p.title)}">${visual(p)}</a><div class="ticket__body"><h3>${escape(p.title)}</h3><p class="ticket__description">${escape(p.description)}</p><div class="ticket__tech"><h4>Tech stack</h4>${stackMarkup(p)}</div><a class="ticket__learn" href="${href(p)}">Learn more<span class="ticket__learn-mark" aria-hidden="true">+</span></a></div></div></article>`,
+          `<article class="project-ticket project-ticket--${p.shape}" role="listitem" data-project="${p.id}" style="--ticket-tilt:${p.tilt}deg"><div class="ticket__paper"><div class="ticket__serial">field notes /<span>${p.number}</span></div><a class="ticket__photo" href="${href(p)}" aria-label="Learn more about ${escape(p.title)}">${visual(p)}</a><div class="ticket__body"><h3>${escape(p.title)}</h3><p class="ticket__description">${escape(p.description)}</p><a class="ticket__learn" href="${href(p)}">Learn more<span class="ticket__learn-mark" aria-hidden="true">+</span></a></div></div></article>`,
       )
       .join("");
     const previous = document.getElementById("previousProject"),
