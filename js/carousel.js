@@ -1,9 +1,9 @@
 (function () {
   const carouselImages = [
-    "assets/carousel/1.jpg",
+    "assets/carousel/4-856.webp",
     "assets/carousel/2-640.webp",
-    "assets/carousel/3-640.webp",
-    "assets/carousel/4-856.webp"
+    "assets/carousel/1.jpg",
+    "assets/carousel/3-640.webp"
   ];
 
   const root = document.getElementById('carousel');

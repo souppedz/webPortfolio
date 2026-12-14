@@ -60,8 +60,15 @@ Baca panduan ini sebelum menambah fitur, mengubah konten, atau merombak tampilan
 ### Batas isi tiap tampilan
 
 - **Tiket** menampilkan Field Notes, nomor tiket, gambar, judul, deskripsi, dan Learn more. Simpan kategori dan tahun di data. Tampilkan Tech stack di halaman detail.
-- **Detail** memakai satu template `project.html?project=<id>`. Gunakan tombol `<` berlabel aksesibel menuju `index.html#selected-work`. Mulai dari judul tanpa nomor proyek, kategori, atau tahun di atasnya. Setelah isi studi kasus, langsung tampilkan kartu kontak tanpa navigasi Next project. Slogan dan animasi di atas kartu kontak hanya tampil di halaman utama. Simbol ASCII pada slogan berubah menjadi huruf mengikuti scroll. Tulisan sopikan di kedua footer mengikuti goresan pena, tanpa efek ASCII. Pastikan teks akhir tetap terbaca dalam mode minim gerakan.
+- **Detail** memakai satu template `project.html?project=<id>`. Gunakan tombol `<` menuju bagian asal (`#selected-work` atau `#other-work`) dan fishbone menuju `#home` pada halaman aktif. Mulai dari judul tanpa nomor proyek, kategori, atau tahun di atasnya. Setelah isi studi kasus, langsung tampilkan kartu kontak tanpa navigasi Next project. Slogan dan animasi di atas kartu kontak hanya tampil di halaman utama. Simbol ASCII pada slogan berubah menjadi huruf mengikuti scroll. Tulisan sopikan di kedua footer mengikuti goresan pena, tanpa efek ASCII. Pastikan teks akhir tetap terbaca dalam mode minim gerakan.
 - **Konten sementara** harus jelas ditandai sebagai konsep atau preview. Saat studi kasus final tersedia, ganti penanda preview khusus proyek itu. Jangan mengarang hasil, peran, metrik, atau teknologi.
+
+### Folder dan galeri di halaman detail
+
+- Ikuti layout Frame 45. Pertahankan judul (letter-spacing 0.03em) bersama folder dalam satu area sticky. Geser kertas penutup lebih dulu, lalu geser lembar dengan transform tanpa mengubah lebar teks. Tab vertikal Description, Tech Stack, dan Process terbuka bergantian saat scroll. Pertahankan akses klik dan keyboard. Pada layar pendek atau mode minim gerakan, tampilkan seluruh isi secara vertikal.
+- Tambahkan logo lokal di `assets/icons/` dan pemetaan `tools` di `js/projects.js` saat menambah teknologi. Periksa ukuran dan kontrasnya di latar kuning. Tampilkan `repository` jika ada. Isi `reflection` per proyek untuk menggantikan teks sementara SERUUU.
+- Tambahkan `gallery` ke objek proyek di `js/project-data.js`. Contoh format satu entri adalah `gallery: [{ src: "assets/projects/juki.jpg", alt: "Journal dashboard" }]`. Gunakan foto milik proyek tersebut. Dua entri atau lebih mengaktifkan carousel. Tanpa galeri, halaman memakai `image` atau ilustrasi SABI.
+- Uji gerakan horizontal saat scroll vertikal, swipe, panah keyboard dan tombol galeri, lalu pastikan footer bisa dicapai.
 
 ## Opener amplop
 

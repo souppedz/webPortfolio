@@ -26,7 +26,7 @@
     if (reducedMotion.matches) bounce?.cancel();
   });
 
-  // A single underline follows the text links, including on project pages.
+  if (document.body.classList.contains("project-page")) return;
   let current = pill.querySelector("[aria-current]");
   let hovered = null;
   function moveLine() {

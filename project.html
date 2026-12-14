@@ -28,29 +28,16 @@
     />
     <link rel="stylesheet" href="css/style.css?v=7" />
     <link rel="stylesheet" href="css/footer.css?v=5" />
-    <link rel="stylesheet" href="css/projects.css?v=9" />
+    <link rel="stylesheet" href="css/projects.css?v=13" />
   </head>
   <body class="project-page" id="home">
     <a class="skip-link" href="#projectDetail">Skip to project</a>
-    <nav class="navbar" aria-label="Main navigation">
+    <nav class="navbar" aria-label="Project navigation">
       <div class="navbar__pill">
-        <a
-          class="navbar__link navbar__link--home"
-          href="index.html#home"
-          aria-label="Home"
-          ><img
-            class="fish"
-            src="assets/icons/fish-home.svg"
-            alt=""
-            width="53"
-            height="25" /></a
-        ><a class="navbar__link" href="index.html#about">about me</a
-        ><a
-          class="navbar__link"
-          href="index.html#selected-work"
-          aria-current="page"
-          >my projects</a
-        >
+        <a class="navbar__link" id="projectBack" href="index.html#selected-work" aria-label="Back to projects">&lt;</a>
+        <a class="navbar__link navbar__link--home" href="#home" aria-label="Back to top">
+          <img class="fish" src="assets/icons/fish-home.svg" alt="" width="53" height="25" />
+        </a>
       </div>
     </nav>
     <main class="case-study" id="projectDetail"></main>
@@ -116,9 +103,9 @@
         </div>
       </div>
     </footer>
-    <script src="js/main.js?v=3"></script>
+    <script src="js/main.js?v=4"></script>
     <script src="js/project-data.js"></script>
-    <script src="js/projects.js?v=8"></script>
+    <script src="js/projects.js?v=10"></script>
     <script src="js/signature.js"></script>
   </body>
 </html>
