@@ -1,0 +1,9 @@
+{
+  "name": "zahrah-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "python3 scripts/dev.py",
+    "check": "node --check js/main.js && node --check js/hero-images.js && node --check js/tin-world.js && node --check js/stack-physics.js && node --check js/carousel.js && node --check js/projects.js && node --check js/signpost.js && node --check js/project-data.js && node --check js/archive.js && node --check js/footer.js",
+    "test": "node --test tests/tin-world.test.cjs"
+  }
+}

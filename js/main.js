@@ -1,68 +1,57 @@
-(function () {
-  const DESIGN_WIDTH = 1280;
-
-  const canvas = document.getElementById('canvas');
-  const wrapper = document.querySelector('.canvas-wrapper');
-
-  function updateScale() {
-    const viewportWidth = window.innerWidth;
-    const scale = viewportWidth / DESIGN_WIDTH;
-
-    document.documentElement.style.setProperty('--scale', scale);
-
-    const scaledHeight = canvas.scrollHeight * scale;
-    wrapper.style.height = scaledHeight + 'px';
-  }
-
-  // Run on load and whenever the window resizes (debounced)
-  let resizeTimeout;
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(updateScale, 100);
+(() => {
+  const navbar = document.getElementById("navbar");
+  const links = [...document.querySelectorAll(".navbar__link")];
+  const sections = links.map((link) =>
+    document.querySelector(link.getAttribute("href")),
+  );
+  const homeLink = navbar.querySelector('.navbar__link--home');
+  const fish = homeLink.querySelector('.fish');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let bounce;
+  homeLink.addEventListener('click', () => {
+    // Keep native anchor navigation, including keyboard activation and URL history.
+    bounce?.cancel();
+    if (reducedMotion.matches) return;
+    bounce = fish.animate(
+      [
+        { transform: 'translateY(0) scale(1, 1)', offset: 0 },
+        { transform: 'translateY(2px) scale(1.12, 0.82)', offset: 0.16 },
+        { transform: 'translateY(-8px) scale(0.96, 1.08)', offset: 0.42 },
+        { transform: 'translateY(1px) scale(1.04, 0.94)', offset: 0.68 },
+        { transform: 'translateY(-3px) scale(1, 1)', offset: 0.84 },
+        { transform: 'translateY(0) scale(1, 1)', offset: 1 },
+      ],
+      { duration: 580, easing: 'ease-in-out' },
+    );
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) bounce?.cancel();
   });
 
-  window.addEventListener('load', updateScale);
-  updateScale();
-
-  const navbar = document.getElementById('navbar');
-
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      navbar.classList.add('navbar--scrolled');
-    } else {
-      navbar.classList.remove('navbar--scrolled');
-    }
-  });
-
-  const revealTargets = document.querySelectorAll(
-    '.carousel, .about__heading, .about__text, .about__socials, ' +
-    '.stack__tools, .stack__tin, .projects__heading, .project-card, .footer'
-  );
-
-  revealTargets.forEach((el) => el.classList.add('reveal'));
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('reveal--visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.15 }
-  );
-
-  revealTargets.forEach((el) => observer.observe(el));
-
-  document.querySelectorAll('.navbar__link').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const targetId = link.getAttribute('href');
-      const target = document.querySelector(targetId);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
+  let ticking = false;
+  function updateNavigation() {
+    navbar.classList.toggle("navbar--scrolled", window.scrollY > 40);
+    const line = window.innerHeight * 0.4;
+    let active = 0;
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= line) active = i;
     });
-  });
+    links.forEach((link, i) => {
+      if (i === active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    ticking = false;
+  }
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        requestAnimationFrame(updateNavigation);
+        ticking = true;
+      }
+    },
+    { passive: true },
+  );
+  window.addEventListener("resize", updateNavigation);
+  updateNavigation();
 })();
