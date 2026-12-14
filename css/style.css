@@ -246,8 +246,8 @@ button:focus-visible,
 
 .carousel {
   position: relative;
-  width: 387px;
-  height: 516px;
+  width: min(580.5px, calc(100% - 80px));
+  aspect-ratio: 3 / 4;
 }
 
 .carousel__card {
@@ -475,19 +475,6 @@ button:focus-visible,
 }
 .physics-item.is-dragging {
   cursor: grabbing;
-}
-.stack__hint {
-  position: absolute;
-  left: 7%;
-  bottom: 16px;
-  font-size: 13px;
-  letter-spacing: 0.03em;
-  color: #bfc7c8;
-}
-.stack__hint span {
-  display: block;
-  margin-top: 5px;
-  color: #bfc7c8;
 }
 .projects-intro {
   min-height: 760px;
@@ -830,6 +817,11 @@ body.preview-open {
   overflow: hidden;
 }
 /* Responsive layouts reflow instead of shrinking a desktop canvas. */
+@media (min-width: 1051px) {
+  .hero__floating-photo--denim {
+    scale: 1.2;
+  }
+}
 @media (min-width: 1600px) {
   .about__content {
     padding-left: 6%;
@@ -983,20 +975,27 @@ body.preview-open {
     padding: 0 4%;
     transform: translateY(-5%);
   }
+  .hero__floating-photo {
+    scale: 1.5;
+  }
+  .hero__floating-photo--yellow-top {
+    top: 6% !important;
+    left: 36% !important;
+  }
   .hero__floating-photo--denim {
     width: 35% !important;
-    top: 76% !important;
-    left: -7% !important;
+    top: 73% !important;
+    left: 0% !important;
   }
   .hero__floating-photo--orchid {
     width: 49% !important;
     top: 4% !important;
-    left: 64% !important;
+    left: 60% !important;
   }
   .hero__floating-photo--heart {
     width: 25% !important;
-    left: 76% !important;
-    top: 78% !important;
+    left: 69% !important;
+    top: 74% !important;
   }
   .hero__floating-photo--red {
     top: 25% !important;
@@ -1005,11 +1004,11 @@ body.preview-open {
   }
   .hero__floating-photo--red-top {
     top: 19% !important;
-    left: 48% !important;
+    left: 38% !important;
     width: 13% !important;
   }
   .hero__floating-photo--yellow {
-    top: 69% !important;
+    top: 66% !important;
     left: 12% !important;
     width: 9% !important;
   }
@@ -1078,11 +1077,6 @@ body.preview-open {
     width: min(110%, 600px);
     right: -5%;
     top: 180px;
-  }
-  .stack__hint {
-    left: 7%;
-    bottom: 35px;
-    font-size: 12px;
   }
   .stack__stripes {
     bottom: 90px;
