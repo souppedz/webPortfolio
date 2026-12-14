@@ -11,54 +11,19 @@
     folder.querySelector(".archive-panel").inert = !open;
   }
 
-  let contactVisible = false;
-
-  // Open the next file as its tab enters the reading area, closing the old one.
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (contactVisible) return;
-      const entering = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (entering.length) {
-        const active = entering[0].target.closest(".archive-folder");
-        folders.forEach((folder) => setOpen(folder, folder === active));
-      }
-    },
-    { rootMargin: "0px 0px -35% 0px", threshold: 0.15 },
-  );
-
-  const contact = document.getElementById("contact");
-  let scrollFrame = 0;
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (scrollFrame) return;
-      scrollFrame = requestAnimationFrame(() => {
-        scrollFrame = 0;
-        const last = folders[folders.length - 1];
-        if (
-          contactVisible &&
-          contact &&
-          contact.getBoundingClientRect().top > innerHeight * 0.65
-        ) {
-          contactVisible = false;
-        }
-        if (
-          last.classList.contains("is-open") &&
-          last.getBoundingClientRect().bottom < innerHeight * 0.7
-        ) {
-          contactVisible = true;
-          folders.forEach((folder) => setOpen(folder, false));
-        }
-      });
-    },
-    { passive: true },
-  );
+  // Reveal each folder once. Collapsing one above the reader shifts the footer.
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      setOpen(entry.target.closest(".archive-folder"), true);
+    }
+  }, { threshold: 0.1 });
 
   folders.forEach((folder) => {
     const button = folder.querySelector(".archive-tab");
     button.addEventListener("click", () => {
+      observer.unobserve(button);
       setOpen(folder, !folder.classList.contains("is-open"));
     });
     observer.observe(button);

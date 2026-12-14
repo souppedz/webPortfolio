@@ -221,7 +221,7 @@ button:focus-visible,
 .about {
   position: relative;
   width: 1280px;
-  min-height: 714px;
+  min-height: max(800px, 100svh);
   background: var(--color-bg-dark);
   display: flex;
   align-items: stretch;
@@ -492,7 +492,7 @@ button:focus-visible,
 .projects-intro {
   min-height: 760px;
   display: grid;
-  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  grid-template-columns: min(705px, calc(63% - 20px)) minmax(0, 1fr);
   column-gap: 32px;
   padding: 70px 7% 0;
   background: var(--color-bg-dark);
@@ -503,7 +503,7 @@ button:focus-visible,
   grid-row: 1;
   align-self: end;
   width: 100%;
-  max-width: 470px;
+  max-width: 705px;
   aspect-ratio: 520 / 752;
   margin: 0 0 -1px -4%;
   overflow: visible;
@@ -539,6 +539,8 @@ button:focus-visible,
   cursor: grabbing;
 }
 .projects-intro__content {
+  align-self: center;
+  padding-bottom: 60px;
   grid-column: 2;
   grid-row: 1;
   max-width: 590px;
@@ -850,7 +852,7 @@ body.preview-open {
     min-height: 616px;
   }
   .about {
-    min-height: 620px;
+    min-height: max(700px, 100svh);
   }
   .about__photo-wrap {
     min-height: 620px;
@@ -915,7 +917,7 @@ body.preview-open {
   .projects-intro {
     min-height: 616px;
     padding: 65px 7% 0;
-    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    grid-template-columns: calc(60% - 14px) minmax(0, 1fr);
     column-gap: 24px;
   }
   .projects-intro h2 {
@@ -1098,7 +1100,7 @@ body.preview-open {
   }
   .signpost {
     align-self: center;
-    width: min(100%, 340px);
+    width: min(114%, 510px);
     margin: 0 0 -1px;
   }
   .projects-intro h2 {
