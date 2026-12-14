@@ -2,6 +2,10 @@
 
 A buildless portfolio using HTML, CSS, and vanilla JavaScript. The layout follows the supplied MAIN_THIS_ONE reference, with the existing About content and photo carousel retained.
 
+## Panduan pengembangan
+
+Baca [AGENTS.md](AGENTS.md) sebagai acuan utama untuk aturan desain, struktur kode, penambahan proyek dan fitur, serta pengujian sebelum rilis.
+
 ## Run locally
 
 Requires Python 3 and, for the convenience scripts, Node.js. No dependency installation or build is needed.
@@ -23,7 +27,7 @@ npm run check
 - Stamp-style tools and the original vector tin exported from MAIN_THIS_ONE, including its label and shadows. Logos use Matter.js with rounded cavity walls, rotation, momentum, and spring dragging. Arrow keys move focused logos; Enter tosses one. The simulation sleeps when settled, pauses offscreen, and respects reduced motion.
 - Projects introduction with the original SVG signpost: click the triangle to spin it, or click the side signs for perspective swings.
 - Blue Informatics project carousel with three paper-ticket shapes. Drag, swipe, or use the arrow buttons to browse Nimon’s Cooked, JuKi, and Sorting Coffee System. Photos and Learn more links open separate detail-page mockups.
-- Cream vertical-stripe section with solid-color 8EH Radio ITB and SABI House folders. Files open as their tabs enter the reading area and close as the next file is reached. Hover lifts the file while keeping its paper connected underneath.
+- Cream vertical-stripe section with solid-color 8EH Radio ITB and SABI House folders. Both folders start open. SABI House slides over 8EH as you scroll, and each tab toggles its panel. Reduced motion keeps the folders in normal document flow.
 - Navy and cream footer with a scroll-driven “Good ideas. SOUPPED up.” catchphrase, social links, and the sopikan wordmark.
 
 ## Preview content

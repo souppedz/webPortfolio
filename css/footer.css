@@ -6,6 +6,9 @@
   overflow: hidden;
   isolation: isolate;
 }
+.project-page .soup-footer {
+  padding-top: 32px;
+}
 .soup-footer__invitation {
   display: flex;
   align-items: center;

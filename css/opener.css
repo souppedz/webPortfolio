@@ -1,0 +1,116 @@
+html:has(.mail[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body:has(.mail[open]) {
+  padding-right: var(--mail-gutter, 0px);
+}
+.mail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background: transparent;
+  color: var(--color-blue-dark);
+  overflow: hidden auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.mail::after {
+  content: "";
+  display: block;
+  height: clamp(2800px, 440svh, 4800px);
+}
+.mail__view {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  overflow: hidden;
+}
+.mail::backdrop { background: transparent; }
+.mail__paper {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--color-cream), #ffe698);
+}
+.mail__paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg-dark);
+  opacity: var(--shade, 0);
+}
+.mail__greeting {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  top: 36%;
+  transform: translateY(-50%);
+}
+.mail__greeting img { margin: 0 auto 16px; }
+.mail__greeting p {
+  font: italic clamp(58px, 9vw, 128px)/1.1 var(--font-italic-serif);
+}
+.mail__stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1280px;
+  height: 845px;
+  pointer-events: none;
+}
+.mail__envelope, .mail__envelope > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  transform-origin: 640px 404px;
+}
+.mail__back { filter: drop-shadow(0 8px 9px #35221333); }
+.mail__pocket { top: -131px; left: -3px; z-index: 4; }
+.mail__flap, .mail__seal { transform-origin: 624px 209px; }
+.mail__seal {
+  width: 141px;
+  top: 295px;
+  left: 569px;
+  transform-origin: 55px -86px;
+  z-index: 7;
+}
+.mail__knife {
+  width: 260px;
+  transform-origin: top left;
+  z-index: 6;
+}
+.mail__cord {
+  overflow: visible;
+  z-index: 8;
+  filter: drop-shadow(1px 2px 2px #2b0e0f55);
+}
+.mail__cord path { transform-origin: 451px 338px; }
+.mail__note, .mail__photo, .mail__knife {
+  filter: drop-shadow(2px 6px 7px #291b1533);
+}
+.mail__note, .mail__photo {
+  transform-origin: center;
+  width: 500px;
+  left: 390px;
+  top: 172px;
+}
+.mail__contents { height: 845px; }
+.mail__contents img { position: absolute; max-width: none; }
+.mail__envelope .mail__stripes {
+  top: 422.5px;
+  left: 640px;
+  z-index: 3;
+}
+.mail__photo { width: 300px; left: 490px; }
+.mail__sticker {
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+}
+.hero__decor--delivered .hero__floating-photo {
+  animation: none;
+}

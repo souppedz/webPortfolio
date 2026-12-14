@@ -3,11 +3,11 @@
   if (!root) return;
   const stickers = [
     ["star-yellow.png", 60, -2, 9, -12, "yellow-top"],
-    ["orchid.png", 67, -10, 40, 0, "orchid"],
+    ["orchid.webp", 67, -10, 40, 0, "orchid"],
     ["star-red.png", 2, 24, 8, -10, "red"],
     ["star-red.png", 36, 16, 10, 16, "red-top"],
-    ["star-denim.png", -7, 63, 31, -8, "denim"],
-    ["heart-eyes.png", 78, 60, 24, 9, "heart"],
+    ["star-denim.webp", -7, 63, 31, -8, "denim"],
+    ["heart-eyes.webp", 78, 60, 24, 9, "heart"],
     ["star-yellow.png", 8, 57, 8, 10, "yellow"],
   ];
   stickers.forEach(([file, left, top, width, rotation, name], i) => {

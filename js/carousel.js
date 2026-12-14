@@ -1,8 +1,8 @@
 (function () {
   const carouselImages = [
     "assets/carousel/1.jpg",
-    "assets/carousel/2.png",
-    "assets/carousel/3.png",
+    "assets/carousel/2.webp",
+    "assets/carousel/3.webp",
     "assets/carousel/4.png"
   ];
 

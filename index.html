@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/archive.css?v=5" />
     <link rel="stylesheet" href="css/footer.css" />
     <link rel="stylesheet" href="css/projects.css?v=8" />
+    <link rel="stylesheet" href="css/opener.css?v=4" />
   </head>
   <body>
     <a class="skip-link" href="#about">Skip to content</a>
@@ -603,8 +604,38 @@
     </div>
     <!-- /.canvas-wrapper -->
 
-    <script src="js/hero-images.js"></script>
-    <script src="js/carousel.js"></script>
+    <dialog class="mail" aria-label="Portfolio opening animation">
+      <div class="mail__view">
+        <div class="mail__paper" aria-hidden="true"></div>
+        <div class="mail__greeting">
+          <img src="assets/icons/fish-home.svg" alt="" width="53" height="25" />
+          <p>You&rsquo;ve got mail!</p>
+        </div>
+        <div class="mail__stage" aria-hidden="true">
+          <div class="mail__envelope">
+            <img class="mail__back" data-file="back.svg" alt="" />
+            <img class="mail__flap" data-file="flap.svg" alt="" />
+            <div class="mail__contents">
+              <img class="mail__note" data-file="openingletter.png" alt="" />
+              <img class="mail__photo" data-file="photoland.png" alt="" />
+            </div>
+            <canvas class="mail__stripes"></canvas>
+            <img class="mail__pocket" data-file="pocket.svg" alt="" />
+            <img class="mail__knife" data-file="letterKnife.png" alt="" />
+            <img class="mail__seal" data-file="seal.png" alt="" />
+            <svg class="mail__cord" viewBox="0 0 1280 845" fill="none" stroke="#a7191c" stroke-linecap="round" stroke-width="4">
+              <path d="M456 217L446 601.5" />
+              <path d="M894 281L363 352" />
+              <path d="M451 338C537 356 544 394 544 394C551 432 451 338 451 338C410 535 388 497 388 497C366 459 451 338 451 338" />
+              <path d="M504 539Q460 335 451 338Q464 476 491 757" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <script src="js/hero-images.js?v=2"></script>
+    <script src="js/opener.js?v=7"></script>
+    <script src="js/carousel.js?v=2"></script>
     <script src="js/main.js"></script>
     <script src="assets/vendor/matter.min.js"></script>
     <script src="js/tin-world.js?v=3"></script>
