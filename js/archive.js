@@ -1,31 +1,56 @@
 (() => {
-  const folders = [...document.querySelectorAll(".archive-folder")];
-  if (!folders.length) return;
+  const stack = document.querySelector(".archive-folders");
+  if (!stack) return;
+  const back = stack.querySelector(".archive-folder--radio");
+  const front = stack.querySelector(".archive-folder--sabi");
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame = 0;
+  let pin = 0;
+  let height = 0;
 
-  function setOpen(folder, open) {
-    folder.classList.toggle("is-open", open);
-    folder
-      .querySelector(".archive-tab")
-      .setAttribute("aria-expanded", String(open));
-    folder.querySelector(".archive-tab__mark").textContent = open ? "−" : "+";
-    folder.querySelector(".archive-panel").inert = !open;
+  function render() {
+    frame = 0;
+    const top = front.getBoundingClientRect().top;
+    const distance = Math.max(1, height - 54);
+    const t = Math.min(1, Math.max(0, 1 - (top - pin) / distance));
+    const depth = t * t * (3 - 2 * t);
+    back.style.setProperty("--scale", 1 - depth * 0.045);
+    back.style.setProperty("--light", 1 - depth * 0.16);
   }
 
-  // Reveal each folder once. Collapsing one above the reader shifts the footer.
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      observer.unobserve(entry.target);
-      setOpen(entry.target.closest(".archive-folder"), true);
-    }
-  }, { threshold: 0.1 });
+  function schedule() {
+    if (!reduced.matches && !frame) frame = requestAnimationFrame(render);
+  }
 
-  folders.forEach((folder) => {
-    const button = folder.querySelector(".archive-tab");
-    button.addEventListener("click", () => {
-      observer.unobserve(button);
-      setOpen(folder, !folder.classList.contains("is-open"));
+  function measure() {
+    height = back.offsetHeight;
+    // Let tall folders scroll to their last line before pinning them.
+    pin = Math.min(108, innerHeight - height);
+    back.style.setProperty("--pin", pin + "px");
+    schedule();
+  }
+
+  stack.querySelectorAll(".archive-tab").forEach((tab) => {
+    const folder = tab.closest(".archive-folder");
+    const panel = document.getElementById(tab.getAttribute("aria-controls"));
+    tab.addEventListener("click", () => {
+      const open = folder.classList.toggle("is-open");
+      tab.setAttribute("aria-expanded", String(open));
+      tab.querySelector(".archive-tab__mark").textContent = open ? "\u2212" : "+";
+      panel.inert = !open;
     });
-    observer.observe(button);
   });
+
+  // Bring the rear folder back into view when tabbing backwards.
+  back.addEventListener("focusin", (event) => {
+    if (event.target.matches(":focus-visible") &&
+        event.target.getBoundingClientRect().bottom > front.getBoundingClientRect().top) {
+      stack.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  });
+  new ResizeObserver(measure).observe(back);
+  addEventListener("resize", measure);
+  addEventListener("scroll", schedule, { passive: true });
+  reduced.addEventListener("change", measure);
+  measure();
 })();

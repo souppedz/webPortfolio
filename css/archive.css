@@ -14,6 +14,8 @@
   width: 100%;
   margin: auto;
   padding-top: 4px;
+  scroll-margin-top: 104px;
+  isolation: isolate;
 }
 .archive-folder {
   --folder-color: var(--color-yellow-light);
@@ -22,11 +24,24 @@
   scroll-margin-top: 110px;
   color: var(--folder-ink);
   background: linear-gradient(transparent 54px, var(--folder-color) 54px);
-  transform-origin: 50% 100%;
-  transition:
-    transform 0.35s ease,
-    filter 0.35s ease;
-  filter: drop-shadow(0 -3px 5px #173f6318);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .archive-folder--radio {
+    position: sticky;
+    top: var(--pin, 0px);
+    transform-origin: center top;
+    transform: scale(var(--scale, 1));
+    filter: brightness(var(--light, 1));
+  }
+  .archive-folder--sabi {
+    filter: drop-shadow(0 -6px 10px #173f6326);
+  }
+  .archive-tab {
+    transition: translate 240ms cubic-bezier(.2,.8,.3,1.4);
+  }
+  .archive-tab:focus-visible {
+    translate: 0 -5px;
+  }
 }
 .archive-folder--sabi {
   --folder-color: var(--color-blue-mid);
@@ -270,27 +285,7 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .archive-folder:hover {
-    transform: translateY(-10px) rotate(-0.25deg);
-    filter: drop-shadow(0 14px 10px #173f6338);
+  .archive-tab:hover {
+    translate: 0 -6px;
   }
-  .archive-folder--sabi:hover {
-    transform: translateY(-10px) rotate(0.25deg);
-  }
-}
-.archive-folder:has(.archive-tab:focus-visible) {
-  filter: drop-shadow(0 -4px 6px #173f6350);
-}
-
-/* Extra paper stays behind the next file as the front edge lifts. */
-.archive-folder::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -32px;
-  height: 36px;
-  background: var(--folder-color);
-  z-index: -1;
-  pointer-events: none;
 }

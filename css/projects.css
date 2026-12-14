@@ -327,30 +327,26 @@
   padding: 145px 7% 85px;
   min-height: 85vh;
 }
-.case-breadcrumb {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  font-size: 13px;
-  border-bottom: 1px solid #173f6335;
-  padding-bottom: 20px;
+.case-back {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 400 26px/1 var(--font-body);
   color: var(--color-blue-dark);
 }
-.case-breadcrumb > a {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.case-back:hover,
+.case-back:focus-visible {
+  background: var(--color-blue-dark);
+  color: var(--color-cream);
 }
 .case-header {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(220px, 1fr);
   gap: 10%;
-  padding: 58px 0;
-}
-.case-kicker {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-blue-mid);
+  padding: 32px 0 58px;
 }
 .case-header h1 {
   font-family: var(--font-display);
@@ -358,7 +354,7 @@
   font-size: clamp(46px, 5.8vw, 86px);
   line-height: 1.04;
   color: var(--color-blue-dark);
-  margin: 22px 0 25px;
+  margin: 0 0 25px;
   letter-spacing: -0.03em;
 }
 .case-lead {
@@ -480,47 +476,6 @@
 }
 .case-next-chapter {
   opacity: 0.8;
-}
-.case-pagination {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 40px;
-  border-top: 1px solid #173f6340;
-  padding-top: 35px;
-}
-.case-back {
-  font-size: 15px;
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-.case-next {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 50%;
-  text-align: right;
-}
-.case-next > span {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-.case-next strong {
-  font-family: var(--font-italic-serif);
-  font-size: 32px;
-  font-style: italic;
-  font-weight: 400;
-  color: var(--color-blue-dark);
-}
-.case-footer {
-  background: var(--color-blue-dark);
-  color: var(--color-cream);
-  padding: 35px 7%;
-  display: flex;
-  justify-content: space-between;
-  gap: 25px;
-  font-size: 13px;
 }
 .case-not-found {
   padding: 80px 0;
@@ -663,19 +618,6 @@
   .case-sections p,
   .case-sections li {
     font-size: 16px;
-  }
-  .case-pagination {
-    align-items: start;
-    gap: 25px;
-  }
-  .case-next strong {
-    font-size: 26px;
-  }
-  .case-back {
-    font-size: 13px;
-  }
-  .case-footer {
-    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
