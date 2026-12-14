@@ -136,7 +136,7 @@
         '<div class="case-not-found"><h1>Project not found.</h1><a class="case-back" href="index.html#selected-work">Back to all projects</a></div>';
       return;
     }
-    document.title = `${p.title} | Zahrah Nur Azizah`;
+    document.title = `${p.title} | Zahrah Nur Azizah 2026 Portfolio`;
     const related = projects.filter((project) => project.group === p.group);
     const i = related.indexOf(p),
       next = related[(i + 1) % related.length];

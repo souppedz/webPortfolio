@@ -6,8 +6,11 @@
   color: var(--color-cream);
   overflow: hidden;
 }
-.projects__topline {
+.projects__topline,
+.archive-heading {
   padding: 0 6%;
+}
+.projects__topline {
   display: flex;
   justify-content: space-between;
   gap: 32px;
@@ -15,10 +18,14 @@
 }
 .projects__topline .eyebrow {
   color: var(--color-yellow-accent);
+}
+.projects__topline .eyebrow,
+.archive-heading .eyebrow {
   font-size: 12px;
   letter-spacing: 0.16em;
 }
-.projects__topline h2 {
+.projects__topline h2,
+.archive-heading h2 {
   font-family: var(--font-italic-serif);
   font-style: italic;
   font-weight: 400;
@@ -612,10 +619,12 @@
   .projects {
     padding: 55px 0 10px;
   }
-  .projects__topline {
+  .projects__topline,
+  .archive-heading {
     padding: 0 7%;
   }
-  .projects__topline h2 {
+  .projects__topline h2,
+  .archive-heading h2 {
     font-size: 56px;
   }
   .reel-controls__buttons {
