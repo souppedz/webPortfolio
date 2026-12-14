@@ -32,34 +32,40 @@
   const pose = (x, y, angle = 0, size = 1) =>
     `translate3d(${x}px,${y}px,0) rotate(${angle}deg) scale(${size})`;
 
-  // Fly copies to measured centers, then reveal the original interactive stickers.
-  const stickers = Array.from(decor.children, (source, i) => {
-    const copy = document.createElement("img");
-    copy.className = "mail__sticker";
-    copy.src = source.src;
-    copy.alt = "";
-    stage.after(copy);
-    return { source, copy, angle: parseFloat(source.style.getPropertyValue("--rotate")),
-      delay: [745, 115, 870, 425, 1030, 270, 610][i] };
-  });
+  // The dialog captures scrolling. Draw the envelope between the live
+  // hero stripes and stickers so the final frame is the page itself.
+  const view = part("view");
+  const title = document.querySelector(".hero__content");
+  const nav = document.getElementById("navbar");
+  const stickers = Array.from(decor.children, (source, i) => ({
+    source,
+    angle: parseFloat(source.style.getPropertyValue("--rotate")),
+    delay: [745, 115, 870, 425, 1030, 270, 610][i] ?? 0,
+  }));
+
   function layout() {
+    if (!mail.open) return;
     width = mail.clientWidth;
     height = mail.clientHeight;
     narrow = width / height < 0.95;
     unit = Math.min(width / (narrow ? 660 : 1240), height / 870);
     extra = clamp((height / unit - 900) / 380);
     stage.style.transform = `translate(-50%,-50%) scale(${unit})`;
-    measureStripes();
+    if (finaleStart !== null) measureStripes();
+    if (finaleStart === null) {
+      draw();
+      return;
+    }
+    // Measure only resting poses, including mobile scale and loaded images.
+    for (const { source } of stickers) {
+      source.style.removeProperty("translate");
+      source.style.removeProperty("transform");
+    }
     for (const item of stickers) {
-      const { source, copy } = item;
-      const box = source.getBoundingClientRect();
+      const box = item.source.getBoundingClientRect();
       item.x = box.left + box.width / 2;
       item.y = box.top + box.height / 2;
-      const scale = parseFloat(getComputedStyle(source).scale) || 1;
-      item.size = source.offsetWidth * scale;
-      copy.style.width = item.size + "px";
-      copy.style.left = item.x + "px";
-      copy.style.top = item.y + "px";
+      item.size = Math.max(1, box.width);
     }
     draw();
   }
@@ -146,7 +152,8 @@
   const ctx = canvas.getContext("2d");
   let columns;
   function measureStripes() {
-    const ratio = Math.min(devicePixelRatio, 2);
+    // Limit the temporary ribbon buffer to roughly 3 million pixels.
+    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(3000000 / (width * height)));
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     canvas.style.width = width / unit + "px";
@@ -171,9 +178,9 @@
   }
 
   function weave(offset) {
+    if (position > 9810) return;
     canvas.style.transform = `translate(-50%, -50%) translateY(${-offset}px)`;
     ctx.clearRect(0, 0, width, height);
-    if (position < handoff || position > 9810) return;
     const origin = height / 2 + (offset - 18) * unit;
     const settle = phase(8560, 760);
     // Keep every strip threaded through the pocket until it leaves the screen.
@@ -220,19 +227,27 @@
   function burst(offset) {
     weave(offset);
     paper.style.setProperty("--shade", phase(8490, 560));
-    paper.style.opacity = 1 - phase(9270, 540);
-    canvas.style.opacity = 1 - phase(9270, 540);
+    // Reveal the real background once the drawn ribbons are aligned.
+    view.style.opacity = 1 - phase(9320, 350);
+    const nameIn = phase(9000, 770);
+    const navIn = phase(9240, 610);
+    title.style.opacity = nameIn;
+    title.style.translate = `0 ${(1 - nameIn) * 20}px`;
+    nav.style.opacity = navIn;
+    nav.style.translate = `0 ${(navIn - 1) * 12}px`;
     for (const item of stickers) {
-      const { x, y, angle, size, copy, delay } = item;
+      const { x, y, angle, size, source, delay } = item;
       const start = handoff + delay;
-      const t = phase(start, 1580 - delay * 0.19);
+      const t = phase(start, 1530 - delay * 0.23);
       const arc = Math.sin(t * Math.PI);
       const side = x < width / 2 ? -1 : 1;
       const dx = (width / 2 - x) * (1 - t) + side * arc * width * 0.095;
       const dy = (height / 2 + unit * 36 - y) * (1 - t) - arc * height * 0.29;
       const appear = phase(start, 360);
       const zoom = appear * mix(Math.min(1, 155 * unit / size), 1, t);
-      copy.style.transform = `translate(-50%,-50%) ${pose(dx, dy, angle + side * (1 - t) * 72, zoom)}`;
+      // Individual translate is applied outside the responsive CSS scale.
+      source.style.translate = `${dx}px ${dy}px`;
+      source.style.transform = `rotate(${angle + side * (1 - t) * 72}deg) scale(${zoom})`;
     }
   }
 
@@ -244,7 +259,13 @@
       const distance = mail.scrollHeight - mail.clientHeight;
       if (!distance) return;
       position = 10000 * clamp(mail.scrollTop / distance);
-      if (position >= handoff) finaleStart = now;
+      if (position >= handoff) {
+        finaleStart = now;
+        position = handoff;
+        layout();
+        frame = requestAnimationFrame(render);
+        return;
+      }
     }
     if (finaleStart !== null) {
       const progress = clamp((now - finaleStart) / finaleMs);
@@ -262,18 +283,28 @@
     const y = (1 - arrive) * (height / unit * 0.5 + 75) + 131 * phase(3630, 1450)
       + out * (height / unit * 0.5 + 400);
     envelope.style.transform = pose(0, y, -7 * (1 - arrive), 1 + 0.035 * breathe);
-    greeting.style.opacity = 1 - phase(0, 410);
-    untie();
-    openFlap();
-    inserts();
-    burst(y);
+    if (position <= handoff) {
+      greeting.style.opacity = 1 - phase(0, 410);
+      untie();
+      openFlap();
+      inserts();
+    }
+    if (finaleStart !== null) burst(y);
   }
 
   function finish() {
     if (!mail.open) return;
     lifetime.abort();
     cancelAnimationFrame(frame);
-    decor.style.visibility = "";
+    for (const { source } of stickers) {
+      source.style.removeProperty("translate");
+      source.style.removeProperty("transform");
+    }
+    for (const element of [title, nav]) {
+      element.style.removeProperty("opacity");
+      element.style.removeProperty("translate");
+    }
+    view.remove();
     document.body.style.removeProperty("--mail-gutter");
     mail.close();
     mail.remove();
@@ -300,9 +331,17 @@
   document.body.style.setProperty("--mail-gutter", gutter + "px");
   mail.showModal();
   decor.classList.add("hero__decor--delivered");
-  decor.style.visibility = "hidden";
+  view.setAttribute("aria-hidden", "true");
+  decor.before(view);
+  for (const { source } of stickers) {
+    if (!source.complete) listen(source, "load", () => {
+      if (finaleStart !== null) layout();
+    });
+  }
+  title.style.opacity = nav.style.opacity = "0";
+  for (const { source } of stickers) source.style.transform = "scale(0)";
   layout();
-  const loading = Array.from(mail.querySelectorAll("img[data-file]"), img => {
+  const loading = Array.from(view.querySelectorAll("img[data-file]"), img => {
     img.src = "assets/opener/" + img.dataset.file;
     return img.decode();
   });

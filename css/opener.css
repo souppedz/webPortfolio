@@ -14,7 +14,6 @@ body:has(.mail[open]) {
   max-height: none;
   border: none;
   background: transparent;
-  color: var(--color-blue-dark);
   overflow: hidden auto;
   scrollbar-width: none;
   overscroll-behavior: contain;
@@ -22,12 +21,13 @@ body:has(.mail[open]) {
 .mail::after {
   content: "";
   display: block;
-  height: clamp(2800px, 440svh, 4800px);
+  height: calc(100% + clamp(2800px, 440svh, 4800px));
 }
 .mail__view {
-  position: sticky;
-  top: 0;
-  height: 100%;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   overflow: hidden;
 }
 .mail::backdrop { background: transparent; }
@@ -44,6 +44,7 @@ body:has(.mail[open]) {
   opacity: var(--shade, 0);
 }
 .mail__greeting {
+  color: var(--color-blue-dark);
   position: absolute;
   width: 100%;
   text-align: center;
@@ -106,10 +107,14 @@ body:has(.mail[open]) {
   z-index: 3;
 }
 .mail__photo { width: 300px; left: 490px; }
-.mail__sticker {
-  position: absolute;
-  pointer-events: none;
-  max-width: none;
+body:has(.mail[open]) .navbar {
+  right: var(--mail-gutter, 0px);
+}
+.hero:has(.mail__view) {
+  z-index: 1;
+}
+.mail__view + .hero__decor .hero__floating-photo {
+  transition: none;
 }
 .hero__decor--delivered .hero__floating-photo {
   animation: none;

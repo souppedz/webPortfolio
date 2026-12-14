@@ -15,9 +15,9 @@
     );
   const href = (project) =>
     `project.html?project=${encodeURIComponent(project.id)}`;
-  function visual(project) {
+  function visual(project, lazy = false) {
     if (project.image)
-      return `<img src="${escape(project.image)}" alt="${escape(project.alt)}" draggable="false" width="800" height="520" />`;
+      return `<img ${lazy ? 'loading="lazy" ' : ""}decoding="async" src="${escape(project.image)}" alt="${escape(project.alt)}" draggable="false" width="800" height="520" />`;
     return `<div class="sabi-preview" role="img" aria-label="${escape(project.alt)}"><div class="sabi-preview__header"><b>SABI<span>HOUSE</span></b><span>Resident overview</span></div><div class="sabi-preview__tiles"><div><span>Occupancy</span><i></i></div><div><span>Availability</span><i></i></div><div><span>Data sync</span><i></i></div></div><div class="sabi-preview__chart"><span>Occupancy overview</span><div>${[40, 62, 48, 78, 64, 92, 82, 100].map((h) => `<i style="--bar:${h}%"></i>`).join("")}</div></div><span class="sabi-preview__caption">Interface concept</span></div>`;
   }
   function stackMarkup(project) {
@@ -33,7 +33,7 @@
     reel.innerHTML = reelProjects
       .map(
         (p) =>
-          `<article class="project-ticket project-ticket--${p.shape}" role="listitem" data-project="${p.id}" style="--ticket-tilt:${p.tilt}deg"><div class="ticket__paper"><div class="ticket__serial">field notes /<span>${p.number}</span></div><a class="ticket__photo" href="${href(p)}" aria-label="Learn more about ${escape(p.title)}">${visual(p)}</a><div class="ticket__body"><h3>${escape(p.title)}</h3><p class="ticket__description">${escape(p.description)}</p><a class="ticket__learn" href="${href(p)}">Learn more<span class="ticket__learn-mark" aria-hidden="true">+</span></a></div></div></article>`,
+          `<article class="project-ticket project-ticket--${p.shape}" role="listitem" data-project="${p.id}" style="--ticket-tilt:${p.tilt}deg"><div class="ticket__paper"><div class="ticket__serial">field notes /<span>${p.number}</span></div><a class="ticket__photo" href="${href(p)}" aria-label="Learn more about ${escape(p.title)}">${visual(p, true)}</a><div class="ticket__body"><h3>${escape(p.title)}</h3><p class="ticket__description">${escape(p.description)}</p><a class="ticket__learn" href="${href(p)}">Learn more<span class="ticket__learn-mark" aria-hidden="true">+</span></a></div></div></article>`,
       )
       .join("");
     const previous = document.getElementById("previousProject"),

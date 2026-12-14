@@ -1,9 +1,9 @@
 (function () {
   const carouselImages = [
     "assets/carousel/1.jpg",
-    "assets/carousel/2.webp",
-    "assets/carousel/3.webp",
-    "assets/carousel/4.png"
+    "assets/carousel/2-640.webp",
+    "assets/carousel/3-640.webp",
+    "assets/carousel/4-856.webp"
   ];
 
   const root = document.getElementById('carousel');
@@ -21,9 +21,13 @@
 
   // Build card elements once
   const cards = carouselImages.map((src, i) => {
-    const card = document.createElement('div');
+    const card = new Image();
     card.className = 'carousel__card';
-    card.style.backgroundImage = `url("${src}")`;
+    card.alt = "";
+    card.draggable = false;
+    card.decoding = "async";
+    card.style.objectFit = "cover";
+    if (i === 0) card.src = src;
 
     let startX = 0, startY = 0, currentX = 0, currentY = 0;
     let dragging = false;
@@ -135,6 +139,26 @@
     requestAnimationFrame(() => {
       render(true);
     });
+  }
+
+  // Fetch the remaining photos just before the stack enters view.
+  const nearby = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    nearby.disconnect();
+    cards.slice(1).forEach((card, index) => {
+      const src = carouselImages[index + 1];
+      if (src.endsWith("-640.webp")) {
+        card.sizes = "(max-width: 1050px) 310px, 620px";
+        card.srcset = `${src} 640w, ${src.replace("-640", "-1280")} 1280w`;
+      }
+      card.src = src;
+    });
+  }, { rootMargin: "160px" });
+  const opener = document.querySelector(".mail[open]");
+  if (opener) {
+    opener.addEventListener("close", () => nearby.observe(root), { once: true });
+  } else {
+    nearby.observe(root);
   }
 
   // Initial layout (no animation)

@@ -24,7 +24,6 @@
   font-size: clamp(64px, 8.5vw, 136px);
   line-height: 0.97;
   text-align: center;
-  will-change: transform, opacity;
 }
 .soup-footer__catchphrase em {
   font-weight: 400;
@@ -152,8 +151,42 @@
     padding: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .soup-footer__catchphrase {
-    will-change: auto;
+@media (prefers-reduced-motion: no-preference) {
+  .footer-letter[data-symbol] {
+    position: relative;
+    color: transparent;
+  }
+  .footer-letter[data-symbol]::after {
+    content: attr(data-symbol);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    color: var(--color-cream);
+    font: 400 0.72em/1 monospace;
+    transform: var(--scatter);
+    transition: transform 110ms ease-out;
+    pointer-events: none;
+  }
+}
+
+.soup-footer__wordmark > svg {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .soup-footer__wordmark:has(> svg) {
+    position: relative;
+    color: transparent;
+  }
+  .soup-footer__wordmark > svg {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2.396em;
+    height: 0.8em;
+    overflow: visible;
+    pointer-events: none;
+    color: var(--color-blue-dark);
   }
 }

@@ -27,9 +27,9 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/style.css?v=6" />
+    <link rel="stylesheet" href="css/style.css?v=7" />
     <link rel="stylesheet" href="css/archive.css?v=5" />
-    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/footer.css?v=5" />
     <link rel="stylesheet" href="css/projects.css?v=8" />
     <link rel="stylesheet" href="css/opener.css?v=4" />
   </head>
@@ -174,6 +174,7 @@
           <div class="stack__tin">
             <img
               class="stack__tin-image"
+              loading="lazy" decoding="async"
               src="assets/tools/tech-stack-tin.svg"
               alt=""
               width="980"
@@ -211,8 +212,9 @@
           <figure class="signpost" aria-label="Interactive project signpost">
             <img
               class="signpost__base"
+              loading="lazy" decoding="async"
               src="assets/projects/signpost/base.svg"
-              alt="A signpost with a ‘some of my WORK’ sign"
+              alt="A signpost with a â€˜some of my WORKâ€™ sign"
               width="520"
               height="752"
               draggable="false"
@@ -234,6 +236,7 @@
             >
               <img
                 class="signpost__graphic"
+                loading="lazy" decoding="async"
                 src="assets/projects/signpost/triangle.svg"
                 alt=""
                 width="120"
@@ -258,6 +261,7 @@
             >
               <img
                 class="signpost__graphic"
+                loading="lazy" decoding="async"
                 src="assets/projects/signpost/branding.svg"
                 alt=""
                 width="214"
@@ -282,6 +286,7 @@
             >
               <img
                 class="signpost__graphic"
+                loading="lazy" decoding="async"
                 src="assets/projects/signpost/direction.svg"
                 alt=""
                 width="243"
@@ -306,6 +311,7 @@
             >
               <img
                 class="signpost__graphic"
+                loading="lazy" decoding="async"
                 src="assets/projects/signpost/informatics.svg"
                 alt=""
                 width="243"
@@ -317,7 +323,7 @@
           <div class="projects-intro__content">
             <h2 id="projects-heading">02/ Projects</h2>
             <p>
-              A few things I’ve made along the way. From websites and everyday
+              A few things Iâ€™ve made along the way. From websites and everyday
               digital tools to playful games and connected systems, these
               projects bring together the things I enjoy: exploring ideas,
               solving problems, and making them work.
@@ -347,7 +353,7 @@
           </svg>
           <div class="projects__topline">
             <div>
-              <h2 id="selected-work-heading">A few things I’ve built.</h2>
+              <h2 id="selected-work-heading">A few things Iâ€™ve built.</h2>
             </div>
             <div class="reel-controls" aria-label="Project browsing controls">
               <div class="reel-controls__buttons">
@@ -513,9 +519,9 @@
                         </div>
                         <div class="house-sheet__flow">
                           <span>Marketing & enquiries</span
-                          ><b aria-hidden="true">↓</b
+                          ><b aria-hidden="true">â†“</b
                           ><span>One connected workspace</span
-                          ><b aria-hidden="true">↓</b
+                          ><b aria-hidden="true">â†“</b
                           ><span>Occupancy insights</span>
                         </div>
                         <span class="house-sheet__note">Workflow overview</span>
@@ -541,9 +547,9 @@
           <div class="soup-footer__card">
             <div class="soup-footer__top">
               <div class="soup-footer__hello">
-                <h3>Let’s cook something good.</h3>
+                <h3>Letâ€™s cook something good.</h3>
                 <p>
-                  A project, a possibility, or just a hello.<br />There’s always
+                  A project, a possibility, or just a hello.<br />Thereâ€™s always
                   room at the table.
                 </p>
                 <a
@@ -589,7 +595,7 @@
                 </div>
                 <div>
                   <h3>Take a look</h3>
-                  <a href="#about">About me</a><a href="#home">Back to top ↑</a>
+                  <a href="#about">About me</a><a href="#home">Back to top â†‘</a>
                 </div>
               </nav>
             </div>
@@ -617,12 +623,12 @@
             <img class="mail__flap" data-file="flap.svg" alt="" />
             <div class="mail__contents">
               <img class="mail__note" data-file="openingletter.png" alt="" />
-              <img class="mail__photo" data-file="photoland.png" alt="" />
+              <img class="mail__photo" data-file="photoland-403.webp" alt="" />
             </div>
             <canvas class="mail__stripes"></canvas>
             <img class="mail__pocket" data-file="pocket.svg" alt="" />
             <img class="mail__knife" data-file="letterKnife.png" alt="" />
-            <img class="mail__seal" data-file="seal.png" alt="" />
+            <img class="mail__seal" data-file="seal-360.webp" alt="" />
             <svg class="mail__cord" viewBox="0 0 1280 845" fill="none" stroke="#a7191c" stroke-linecap="round" stroke-width="4">
               <path d="M456 217L446 601.5" />
               <path d="M894 281L363 352" />
@@ -634,16 +640,19 @@
       </div>
     </dialog>
     <script src="js/hero-images.js?v=2"></script>
-    <script src="js/opener.js?v=7"></script>
-    <script src="js/carousel.js?v=2"></script>
-    <script src="js/main.js"></script>
-    <script src="assets/vendor/matter.min.js"></script>
-    <script src="js/tin-world.js?v=3"></script>
-    <script src="js/stack-physics.js?v=3"></script>
+    <script src="js/opener.js?v=9"></script>
+    <script src="js/carousel.js?v=3"></script>
+    <template id="physicsScripts">
+      <script src="assets/vendor/matter.min.js"></script>
+      <script src="js/tin-world.js?v=3"></script>
+      <script src="js/stack-physics.js?v=3"></script>
+    </template>
+    <script src="js/main.js?v=3"></script>
     <script src="js/project-data.js"></script>
-    <script src="js/projects.js?v=6"></script>
+    <script src="js/projects.js?v=8"></script>
     <script src="js/signpost.js?v=2"></script>
-    <script src="js/archive.js?v=3"></script>
-    <script src="js/footer.js?v=2"></script>
+    <script src="js/archive.js?v=4"></script>
+    <script src="js/footer.js?v=4"></script>
+    <script src="js/signature.js"></script>
   </body>
 </html>

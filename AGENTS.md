@@ -19,7 +19,7 @@ Baca panduan ini sebelum menambah fitur, mengubah konten, atau merombak tampilan
 | Data dan isi halaman proyek | [js/project-data.js](js/project-data.js) | [js/projects.js](js/projects.js) merender tiket dan detail |
 | Bentuk tiket dan layout detail | [css/projects.css](css/projects.css) | `clipPath` SVG di `index.html` dan template di `js/projects.js` |
 | Folder 8EH dan SABI House | `index.html`, [css/archive.css](css/archive.css), [js/archive.js](js/archive.js) | Posisi footer saat scroll dua arah |
-| Footer dan metadata preview | `index.html` dan `project.html` | [css/footer.css](css/footer.css), [js/footer.js](js/footer.js) |
+| Footer dan metadata preview | `index.html` dan `project.html` | [css/footer.css](css/footer.css), [js/footer.js](js/footer.js), [js/signature.js](js/signature.js) |
 
 ## Aturan desain dan konten
 
@@ -60,7 +60,7 @@ Baca panduan ini sebelum menambah fitur, mengubah konten, atau merombak tampilan
 ### Batas isi tiap tampilan
 
 - **Tiket** menampilkan Field Notes, nomor tiket, gambar, judul, deskripsi, dan Learn more. Simpan kategori dan tahun di data. Tampilkan Tech stack di halaman detail.
-- **Detail** memakai satu template `project.html?project=<id>`. Gunakan tombol `<` berlabel aksesibel menuju `index.html#selected-work`. Mulai dari judul tanpa nomor proyek, kategori, atau tahun di atasnya. Setelah isi studi kasus, langsung tampilkan kartu kontak tanpa navigasi Next project. Slogan dan animasi di atas kartu kontak hanya tampil di halaman utama.
+- **Detail** memakai satu template `project.html?project=<id>`. Gunakan tombol `<` berlabel aksesibel menuju `index.html#selected-work`. Mulai dari judul tanpa nomor proyek, kategori, atau tahun di atasnya. Setelah isi studi kasus, langsung tampilkan kartu kontak tanpa navigasi Next project. Slogan dan animasi di atas kartu kontak hanya tampil di halaman utama. Simbol ASCII pada slogan berubah menjadi huruf mengikuti scroll. Tulisan sopikan di kedua footer mengikuti goresan pena, tanpa efek ASCII. Pastikan teks akhir tetap terbaca dalam mode minim gerakan.
 - **Konten sementara** harus jelas ditandai sebagai konsep atau preview. Saat studi kasus final tersedia, ganti penanda preview khusus proyek itu. Jangan mengarang hasil, peran, metrik, atau teknologi.
 
 ## Opener amplop
@@ -85,6 +85,12 @@ Baca panduan ini sebelum menambah fitur, mengubah konten, atau merombak tampilan
 - Favicon memakai fishbone bulat di `assets/icons/`. Preview link memakai [URLPreview.png](assets/URLPreview.png) berukuran 1200 × 630. Keduanya punya fungsi berbeda.
 - Pertahankan judul utama **Zahrah Nur Azizah 2026 Portfolio**. Sinkronkan deskripsi, Open Graph, dan Twitter Card pada kedua HTML. Gunakan URL absolut `https://web-portfolio-souppedz.vercel.app/assets/URLPreview.png` untuk preview. Jika domain atau gambar berubah, perbarui juga ukuran dan teks alternatif yang relevan.
 - Gunakan jalur relatif untuk aset lokal. Jika memperbarui versi cache `?v=` pada CSS atau JS bersama, cek semua halaman yang memuat file tersebut.
+
+## Performa
+
+- Untuk foto About Me beresolusi tinggi, sediakan WebP 640 dan 1280 px dari sumber asli. Periksa `srcset` di `js/carousel.js`. Hindari memuat foto asli dan versi kecil bersamaan.
+- Gambar tiket dan papan penunjuk memakai lazy loading. Skrip fisika di `#physicsScripts` dimuat saat kaleng mendekati layar. Pertahankan urutan dependensi dalam template.
+- Periksa ukuran unduhan dengan cache kosong, lalu scroll sampai footer untuk memeriksa aset yang ditunda. Hentikan pembaruan animasi saat elemen berada di luar layar atau tab tersembunyi.
 
 ## Daftar uji
 

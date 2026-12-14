@@ -5,6 +5,7 @@
   const front = stack.querySelector(".archive-folder--sabi");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
+  let nearby = false;
   let pin = 0;
   let height = 0;
 
@@ -19,7 +20,7 @@
   }
 
   function schedule() {
-    if (!reduced.matches && !frame) frame = requestAnimationFrame(render);
+    if (nearby && !reduced.matches && !frame) frame = requestAnimationFrame(render);
   }
 
   function measure() {
@@ -48,6 +49,10 @@
       stack.scrollIntoView({ block: "start", behavior: "instant" });
     }
   });
+  new IntersectionObserver(([entry]) => {
+    nearby = entry.isIntersecting;
+    if (nearby) measure();
+  }, { rootMargin: "150px" }).observe(stack);
   new ResizeObserver(measure).observe(back);
   addEventListener("resize", measure);
   addEventListener("scroll", schedule, { passive: true });
