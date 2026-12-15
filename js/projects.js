@@ -28,7 +28,7 @@
     reel.innerHTML = reelProjects
       .map(
         (p) =>
-          `<article class="project-ticket project-ticket--${p.shape}" role="listitem" data-project="${p.id}" style="--ticket-tilt:${p.tilt}deg"><div class="ticket__paper"><div class="ticket__serial">field notes /<span>${p.number}</span></div><a class="ticket__photo" href="${href(p)}" aria-label="Learn more about ${escape(p.title)}">${visual(p, true)}</a><div class="ticket__body"><h3>${escape(p.title)}</h3><p class="ticket__description">${escape(p.description)}</p><a class="ticket__learn" href="${href(p)}">Learn more<span class="ticket__learn-mark" aria-hidden="true">+</span></a></div></div></article>`,
+          `<article class="project-ticket project-ticket--${p.shape}" role="listitem" data-project="${p.id}" style="--ticket-tilt:${p.tilt}deg"><div class="ticket__paper"><div class="ticket__serial">field notes /<span>${p.number}</span></div><a class="ticket__photo" href="${href(p)}" aria-label="Learn more about ${escape(p.title)}">${visual(p, true)}</a><div class="ticket__body"><h3>${escape(p.title)}</h3><p class="ticket__description">${escape(p.description)}</p><a class="ticket__learn" href="${href(p)}">Learn more<span class="ticket__learn-mark ui-icon ui-add" aria-hidden="true"></span></a></div></div></article>`,
       )
       .join("");
     const previous = document.getElementById("previousProject"),
@@ -150,7 +150,7 @@
     ["Tech Stack", `<ul class="case-tools">${stack.map(tool => `<li>
       ${tools[tool] ? `<img src="assets/icons/${tools[tool]}" alt="" width="36" height="36">` : ""}
       ${escape(tool === "JS" ? "JavaScript" : tool)}</li>`).join("")}</ul>`],
-    ["Process", `${p.repository ? `<a class="case-repo" href="${escape(p.repository)}" target="_blank" rel="noopener">View repository &#8599;</a>` : ""}
+    ["Process", `${p.repository ? `<a class="case-repo" href="${escape(p.repository)}" target="_blank" rel="noopener">View repository <span class="ui-icon ui-external" aria-hidden="true"></span></a>` : ""}
       ${p.approach.map(step => `<p>${escape(step)}</p>`).join("")}
       <dl><dt>Reflections</dt><dd class="case-reflection">${escape(p.reflection || "SERUUU")}</dd></dl>`],
   ];
@@ -175,7 +175,7 @@
             ${photo.src ? `<img src="${escape(photo.src)}" alt="${escape(photo.alt)}" loading="lazy" decoding="async" draggable="false">` : visual(p)}
           </figure>`).join("")}</div>
         ${photos.length > 1 ? `<div class="case-controls">
-          <button aria-label="Previous photo">&#8592;</button><output></output><button aria-label="Next photo">&#8594;</button>
+          <button aria-label="Previous photo"><span class="ui-icon ui-back" aria-hidden="true"></span></button><output></output><button aria-label="Next photo"><span class="ui-icon ui-next" aria-hidden="true"></span></button>
         </div>` : ""}
       </section>
     </div>`;

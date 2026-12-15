@@ -37,7 +37,6 @@
     tab.addEventListener("click", () => {
       const open = folder.classList.toggle("is-open");
       tab.setAttribute("aria-expanded", String(open));
-      tab.querySelector(".archive-tab__mark").textContent = open ? "\u2212" : "+";
       panel.inert = !open;
     });
   });

@@ -499,6 +499,8 @@ button:focus-visible,
   cursor: grabbing;
 }
 .projects-intro {
+  position: relative;
+  isolation: isolate;
   min-height: 760px;
   display: grid;
   grid-template-columns: min(705px, calc(63% - 20px)) minmax(0, 1fr);
@@ -506,8 +508,55 @@ button:focus-visible,
   padding: 70px 7% 0;
   background: var(--color-bg-dark);
 }
+/* Keep the scenery clipped without clipping swinging signs. */
+.projects-intro__fence {
+  --pitch: clamp(48px, 5vw, 76px);
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(13 * var(--pitch));
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.projects-intro__fence::after {
+  content: "";
+  position: absolute;
+  inset: auto calc(-1 * var(--pitch)) 0 0;
+  height: calc(4 * var(--pitch));
+  background: url("../assets/projects/signpost/fence.svg?v=2") repeat-x left bottom / var(--pitch) 100%;
+  z-index: 1;
+}
+.roadside-tree {
+  position: absolute;
+  height: 98%;
+  width: auto;
+  left: 100%;
+  bottom: 0;
+  max-width: none;
+  transform: translateX(calc(-18vw - 18%));
+}
+.roadside-tree + .roadside-tree {
+  height: 88%;
+  transform: translateX(calc(-68vw - 68%));
+}
+@media (prefers-reduced-motion: reduce) {
+  .roadside-tree + .roadside-tree { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .projects-intro__fence::after { animation: fence-pass 0.65s linear infinite; }
+  .roadside-tree { animation: tree-pass 35.2s linear -2s infinite both; }
+  .roadside-tree + .roadside-tree { animation-delay: 15.6s; }
+}
+@keyframes fence-pass {
+  to { transform: translateX(calc(-1 * var(--pitch))); }
+}
+@keyframes tree-pass {
+  from { transform: translateX(0); }
+  45%, 100% { transform: translateX(calc(-100vw - 100%)); }
+}
 .signpost {
   position: relative;
+  translate: 0 8%;
   grid-column: 1;
   grid-row: 1;
   align-self: end;
@@ -1243,3 +1292,25 @@ body.preview-open {
     transition: none !important;
   }
 }
+
+/* Google Material Symbols Rounded, Apache 2.0. Local SVGs inherit control colors. */
+.ui-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: var(--symbol) center / contain no-repeat;
+  pointer-events: none;
+}
+.ui-back, .ui-next, .ui-up { --symbol: url("../assets/icons/material/arrow_back_ios_new.svg"); }
+.ui-up { transform: rotate(90deg); width: 16px; height: 16px; }
+.ui-next { transform: scaleX(-1); }
+.ui-external {
+  --symbol: url("../assets/icons/material/north_east.svg");
+  width: 16px;
+  height: 16px;
+}
+.ui-add { --symbol: url("../assets/icons/material/add.svg"); }
+.archive-tab[aria-expanded="true"] .ui-add { --symbol: url("../assets/icons/material/remove.svg"); }

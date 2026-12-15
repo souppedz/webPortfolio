@@ -89,6 +89,7 @@ Baca panduan ini sebelum menambah fitur, mengubah konten, atau merombak tampilan
 ## Sinkronisasi kedua halaman
 
 - Footer ada di dua file HTML. Saat mengubah isi atau tautan, perbarui keduanya. Di subpage, Projects dan About me menuju `index.html#selected-work` dan `index.html#about`. Back to top tetap menuju `#home` di halaman aktif.
+- Untuk ikon UI baru, gunakan Google Fonts Icons (Material Symbols Rounded). Pilih varian iOS New jika tersedia, misalnya arrow_back_ios_new dan versi cerminnya. Simpan SVG lokal di assets/icons/material/ dan gunakan kelas ui-icon di css/style.css. Pertahankan fishbone dan logo merek asli.
 - Favicon memakai fishbone bulat di `assets/icons/`. Preview link memakai [URLPreview.png](assets/URLPreview.png) berukuran 1200 × 630. Keduanya punya fungsi berbeda.
 - Pertahankan judul utama **Zahrah Nur Azizah 2026 Portfolio**. Sinkronkan deskripsi, Open Graph, dan Twitter Card pada kedua HTML. Gunakan URL absolut `https://web-portfolio-souppedz.vercel.app/assets/URLPreview.png` untuk preview. Jika domain atau gambar berubah, perbarui juga ukuran dan teks alternatif yang relevan.
 - Gunakan jalur relatif untuk aset lokal. Jika memperbarui versi cache `?v=` pada CSS atau JS bersama, cek semua halaman yang memuat file tersebut.

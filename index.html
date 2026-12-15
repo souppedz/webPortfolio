@@ -27,7 +27,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="css/style.css?v=7" />
+    <link rel="stylesheet" href="css/style.css?v=18" />
     <link rel="stylesheet" href="css/archive.css?v=5" />
     <link rel="stylesheet" href="css/footer.css?v=5" />
     <link rel="stylesheet" href="css/projects.css?v=8" />
@@ -209,6 +209,10 @@
           id="projects"
           aria-labelledby="projects-heading"
         >
+          <div class="projects-intro__fence" aria-hidden="true">
+            <img class="roadside-tree" src="assets/projects/signpost/oak.svg?v=3" alt="" />
+            <img class="roadside-tree" src="assets/projects/signpost/pine.svg?v=3" alt="" />
+          </div>
           <figure class="signpost" aria-label="Interactive project signpost">
             <img
               class="signpost__base"
@@ -363,14 +367,14 @@
                   aria-label="Previous project"
                   aria-controls="projectReel"
                 >
-                  &lt;</button
+                  <span class="ui-icon ui-back" aria-hidden="true"></span></button
                 ><button
                   type="button"
                   id="nextProject"
                   aria-label="Next project"
                   aria-controls="projectReel"
                 >
-                  &gt;
+                  <span class="ui-icon ui-next" aria-hidden="true"></span>
                 </button>
               </div>
             </div>
@@ -402,7 +406,7 @@
                   aria-controls="radio-folder"
                 >
                   <span>8EH Radio ITB</span
-                  ><span class="archive-tab__mark" aria-hidden="true">&minus;</span>
+                  ><span class="archive-tab__mark ui-icon ui-add" aria-hidden="true"></span>
                 </button>
               </h3>
               <div
@@ -430,17 +434,7 @@
                       </ul>
                       <a class="archive-link" href="project.html?project=radio"
                         >Open project
-                        <span aria-hidden="true"
-                          ><svg
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                          >
-                            <path d="M5 19 19 5M5 5h14v14" /></svg></span
-                      ></a>
+                        <span class="ui-icon ui-external" aria-hidden="true"></span></a>
                     </div>
                     <a
                       class="archive-preview"
@@ -466,7 +460,7 @@
                   aria-controls="sabi-folder"
                 >
                   <span>SABI House</span
-                  ><span class="archive-tab__mark" aria-hidden="true">&minus;</span>
+                  ><span class="archive-tab__mark ui-icon ui-add" aria-hidden="true"></span>
                 </button>
               </h3>
               <div
@@ -494,17 +488,7 @@
                       </ul>
                       <a class="archive-link" href="project.html?project=sabi"
                         >Open project
-                        <span aria-hidden="true"
-                          ><svg
-                            width="16"
-                            height="16"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.5"
-                          >
-                            <path d="M5 19 19 5M5 5h14v14" /></svg></span
-                      ></a>
+                        <span class="ui-icon ui-external" aria-hidden="true"></span></a>
                     </div>
                     <a
                       class="archive-preview archive-preview--sabi"
@@ -557,17 +541,7 @@
                   target="_blank"
                   rel="noopener"
                   >Say hello
-                  <svg
-                    aria-hidden="true"
-                    width="17"
-                    height="17"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                  >
-                    <path d="M5 19 19 5M5 5h14v14" /></svg
-                ></a>
+                  <span class="ui-icon ui-external" aria-hidden="true"></span></a>
               </div>
               <nav class="soup-footer__socials" aria-label="Footer links">
                 <div>
@@ -595,7 +569,7 @@
                 </div>
                 <div>
                   <h3>Take a look</h3>
-                  <a href="#about">About me</a><a href="#home">Back to top &uarr;</a>
+                  <a href="#about">About me</a><a href="#home">Back to top <span class="ui-icon ui-up" aria-hidden="true"></span></a>
                 </div>
               </nav>
             </div>
@@ -649,9 +623,9 @@
     </template>
     <script src="js/main.js?v=3"></script>
     <script src="js/project-data.js"></script>
-    <script src="js/projects.js?v=8"></script>
-    <script src="js/signpost.js?v=2"></script>
-    <script src="js/archive.js?v=4"></script>
+    <script src="js/projects.js?v=11"></script>
+    <script src="js/signpost.js?v=9"></script>
+    <script src="js/archive.js?v=20261215"></script>
     <script src="js/footer.js?v=4"></script>
     <script src="js/signature.js"></script>
   </body>
